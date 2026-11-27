@@ -1033,3 +1033,23 @@ body {
 
 /* Red mark on the left of low-stock rows */
 .row-low td:first-child { box-shadow: inset 3px 0 0 #f06a6a; }
+
+/* ===== Mobile improvements ===== */
+@media (max-width: 575px) {
+  .top-bar { padding: 1rem; }
+  .top-tag { font-size: 0.68rem; padding: 0.2rem 0.6rem; }
+  .stage { padding: 1rem; }
+  .entry-card { padding: 1.5rem 1.25rem; }
+
+  .page-title { font-size: 1.5rem; }
+  .stat-value, .kpi-value { font-size: 1.5rem; }
+
+  /* Bigger tap targets */
+  .btn-sm { padding: 0.45rem 0.8rem; }
+  .link-btn { padding: 0.5rem 0; }
+  .swatch { width: 40px; height: 40px; }
+  .restock-qty { width: 90px; }
+
+  /* 16px text stops iPhones from zooming in on small inputs */
+  .form-control-sm, .form-select-sm { font-size: 1rem; }
+}
