@@ -5,7 +5,6 @@
   --border: #232733;    /* thin borders */
   --text: #ffffff;      /* main text */
   --muted: #9aa0ae;     /* secondary text */
-  --accent: #ffffff;    /* minimal: white accent */
 }
 
 body {
@@ -198,20 +197,6 @@ body {
 .urgent-orange { background: #3a2a14; color: #f5a84b; }
 .urgent-green  { background: #123222; color: #4cc38a; }
 
-.notice {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  background: #3a2a14;
-  border: 1px solid #5a4020;
-  color: #f5a84b;
-  border-radius: 12px;
-  padding: 0.8rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
 /* ===== Orders and materials tools ===== */
 .status-select { width: auto; display: inline-block; min-width: 120px; }
 
@@ -282,6 +267,7 @@ body {
 }
 
 .product-card {
+  position: relative;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -807,7 +793,6 @@ body {
 .info-best { font-size: 0.8rem; color: var(--muted); margin: 0; }
 .info-best strong { color: var(--text); font-weight: 500; }
 
-.product-card { position: relative; }
 .best-badge {
   position: absolute;
   top: -8px;
@@ -945,67 +930,6 @@ body {
 .guest-entry a { color: var(--text); text-decoration: underline; }
 .guest-entry a:hover { color: #5aa9f0; }
 
-/* ===== Materials: blanks grid and grouped table ===== */
-.matrix {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 6px;
-  font-size: 0.85rem;
-}
-.matrix th {
-  color: var(--muted);
-  font-weight: 500;
-  font-size: 0.75rem;
-  text-align: center;
-  white-space: nowrap;
-}
-.matrix tbody th { text-align: left; color: var(--text); font-size: 0.85rem; }
-.matrix td { text-align: center; }
-.matrix-total { color: var(--muted); font-variant-numeric: tabular-nums; }
-
-.color-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 0.4rem;
-  border: 1px solid var(--muted);
-  vertical-align: middle;
-}
-
-.matrix-cell {
-  min-width: 56px;
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-.matrix-cell:hover { transform: scale(1.08); }
-.matrix-cell.ok  { background: #123222; color: #4cc38a; }
-.matrix-cell.low { background: #3d1616; color: #f06a6a; }
-
-.matrix-legend { color: var(--muted); font-size: 0.75rem; }
-.matrix-legend i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  margin: 0 0.3rem 0 0.8rem;
-}
-.dot-ok  { background: #4cc38a; }
-.dot-low { background: #f06a6a; }
-
-.group-row td {
-  background: #161a23;
-  cursor: pointer;
-  padding: 0.55rem 1rem;
-  border-bottom: 1px solid var(--border);
-}
-.group-row:hover td { background: #1b202b; }
-.chev { display: inline-block; width: 1rem; color: var(--muted); }
-
 /* ===== Materials: quick filter chips and low-stock rows ===== */
 .chip-row {
   display: flex;
@@ -1033,23 +957,3 @@ body {
 
 /* Red mark on the left of low-stock rows */
 .row-low td:first-child { box-shadow: inset 3px 0 0 #f06a6a; }
-
-/* ===== Mobile improvements ===== */
-@media (max-width: 575px) {
-  .top-bar { padding: 1rem; }
-  .top-tag { font-size: 0.68rem; padding: 0.2rem 0.6rem; }
-  .stage { padding: 1rem; }
-  .entry-card { padding: 1.5rem 1.25rem; }
-
-  .page-title { font-size: 1.5rem; }
-  .stat-value, .kpi-value { font-size: 1.5rem; }
-
-  /* Bigger tap targets */
-  .btn-sm { padding: 0.45rem 0.8rem; }
-  .link-btn { padding: 0.5rem 0; }
-  .swatch { width: 40px; height: 40px; }
-  .restock-qty { width: 90px; }
-
-  /* 16px text stops iPhones from zooming in on small inputs */
-  .form-control-sm, .form-select-sm { font-size: 1rem; }
-}
