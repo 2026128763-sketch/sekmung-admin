@@ -1,7 +1,6 @@
 /* ===== portal.js: customer's own orders ===== */
 
 const user = currentUser();
-const ACTIVE = ["Pending", "Printing", "Packed"];
 
 function render() {
   const reasons = getCancelReasons();
